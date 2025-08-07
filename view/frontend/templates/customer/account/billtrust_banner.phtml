@@ -1,0 +1,13 @@
+<!--
+ * billtrust_banner.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+if($block->hasBillTrustAccess()){
+	echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('shopupply-customer-account-dashboard-billtrust-banner-image')->toHtml();
+}
+?>

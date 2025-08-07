@@ -1,0 +1,15 @@
+<!--
+ * view_invoices.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block 
+$ssoHelper = $this->helper(\Kensium\BillTrustSso\Helper\Data::class);
+$loggedInCustomer = $ssoHelper->getLoggedInCustomer();
+if($ssoHelper->isCustomerLoggedIn() && $ssoHelper->isBilltrustEnabled($loggedInCustomer)):
+?>
+<?php // Start PHP code block echo $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)->setBlockId("shopupply-customer-billtrust-invoices")->toHtml(); ?>
+<?php // Start PHP code block endif; ?>

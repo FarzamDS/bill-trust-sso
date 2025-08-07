@@ -1,0 +1,22 @@
+<!--
+ * billtrustsso_index_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+<head>
+     <title>
+         BillTrust SSO
+     </title>
+</head>
+<body>
+     <referenceContainer name="page.content">
+        <block name="billtrustsso_form" class="DS\BillTrustSso\Block\Adminhtml\BillTrustData" template="DS_BillTrustSso::billtrust_form.phtml"></block>
+     </referenceContainer>
+</body>
+</page>

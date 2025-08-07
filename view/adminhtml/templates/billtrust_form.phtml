@@ -1,0 +1,195 @@
+<!--
+ * billtrust_form.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block 
+$customerList = $block->getCustomers();
+?>
+<div class="row">
+    <h2><?= // Output PHP variable __("Admin BillTrust SSO Customer Login"); ?></h2>
+    <form id="billtrustsso-form" target="_blank" action="<?php // Start PHP code block echo $this->getUrl('billtrustsso/index/post', ['_secure' => true]);?>" method="post" class="shopupply-admin-billtrust-form">
+        <?php // Start PHP code block echo $this->getBlockHtml('formkey'); ?>
+        <fieldset class="admin__fieldset">
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Customer') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <select name="customer" class="admin__control-select" placeholder="<?= // Output PHP variable __('Please select email') ?>">
+                        <option value=""><?= // Output PHP variable 'Select' ?></option>
+                        <?php // Start PHP code block foreach($customerList as $customer): ?>
+                        <option value="<?= // Output PHP variable $customer["id"] ?>"><?= // Output PHP variable $block->getCustomerFormatTitle($customer) ?></option>
+                        <?php // Start PHP code block endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field-label shopupply-admin-form-or">
+                <h2 class="shopupply-billtrust-horitzontal-head">
+                    <span><?= // Output PHP variable __("OR") ?></span>
+                </h2>
+                <div class="admin__field-control">
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Email (EA)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <input name="email" type="text" class="admin__control-text"/>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Name (UN)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <input name="name" type="text" class="admin__control-text"/>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Account Ids (AN)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <input name="account_ids" type="text" class="admin__control-text"/>
+                </div>
+            </div>
+            <div class="admin__field-label shopupply-admin-form-or">
+                <h2 class="shopupply-billtrust-horitzontal-head">
+                </h2>
+                <div class="admin__field-control">
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Send Emails (EN)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <select name="send_emails" class="admin__control-select">
+                        <option value="Y">Y</option>
+                        <option value="N">N</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label" class="admin__control-select">
+                    <label><span><?= // Output PHP variable __('E-bill Notify (EC)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <select name="ebill_notify" class="admin__control-select">
+                        <option value="Y">Y</option>
+                        <option value="N">N</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Make Payments (MP)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <select name="make_payments" class="admin__control-select">
+                        <option value="Y">Y</option>
+                        <option value="N">N</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span><?= // Output PHP variable __('Download Data (DD)') ?></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <select name="download_data" class="admin__control-select">
+                        <option value="Y">Y</option>
+                        <option value="N">N</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-label">
+                    <label><span></span></label>
+                </div>
+                <div class="admin__field-control">
+                    <button id="shopupply-admin-billtrust-submit-btn">Submit SSO Login</button>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</div>
+<style type="text/css">
+.shopupply-admin-form-or{
+    text-align: center;
+}
+.shopupply-error{
+    color: red;
+    display: block;
+}
+h2.shopupply-billtrust-horitzontal-head{
+   width: 60%; 
+   text-align: center; 
+   border-bottom: 1px solid #000; 
+   line-height: 0.1em;
+   margin: 10px 15% 25px; 
+} 
+h2.shopupply-billtrust-horitzontal-head span{ 
+    background:#fff; 
+    padding:0 10px; 
+}
+</style>
+<script type="text/javascript">
+require(["jquery"], function($){
+    $(document).ready(function(){
+        $(".shopupply-admin-billtrust-form").submit(function(){
+            $(".shopupply-error").remove();
+            if($("[name='customer']").val() == '' && $("[name='email']").val() == ''){
+                $("[name='customer']").after("<span class='shopupply-error'>Please select a valid customer or provide an email below.</span>");
+                return false;
+            }
+            if($("[name='email']").val() != ''){
+                var validateEmail = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+                if(!validateEmail.test($("[name='email']").val())){
+                    $("[name='email']").after("<span class='shopupply-error'>Please provide a valid email address.</span>");
+                    return false;
+                }
+                if($("[name='name']").val() == ''){
+                    $("[name='name']").after("<span class='shopupply-error'>Please provide a valid name.</span>");
+                    return false;
+                }
+                if($("[name='account_ids']").val() == ''){
+                    $("[name='account_ids']").after("<span class='shopupply-error'>Please provide valid account ids.</span>");
+                    return false;
+                }
+                var validateAccountIds = /^[0-9, -]+$/;
+                if(!validateAccountIds.test($("[name='account_ids']").val())){
+                    $("[name='account_ids']").after("<span class='shopupply-error'>Pleae provide valid account ids.</span>");
+                    return false;
+                }
+            }
+        });
+        $(document).on("change", "[name='customer']", function(){
+            $.ajax({ 
+                type: "POST", 
+                url: '<?= // Output PHP variable $this->getUrl('billtrustsso/index/customerPreference') ?>', 
+                data: { 
+                    customerId: $(this).val(),
+                    form_key: window.FORM_KEY
+                }, 
+                dataType: 'json',
+                showLoader: true,
+                success: function (response) { 
+                    $("[name='email']").val(response.customer_data.EA);
+                    $("[name='name']").val(response.customer_data.FN + " " + response.customer_data.LN);
+                    $("[name='account_ids']").val(response.customer_data.AN);
+                    $("[name='send_emails']").val(response.customer_data.EN);
+                    $("[name='ebill_notify']").val(response.customer_data.EC);
+                    $("[name='make_payments']").val(response.customer_data.MP);
+                    $("[name='download_data']").val(response.customer_data.DD);
+                }
+            });
+        });
+    });
+});
+</script>

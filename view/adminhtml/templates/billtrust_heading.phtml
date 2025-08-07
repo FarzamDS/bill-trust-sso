@@ -1,0 +1,36 @@
+<!--
+ * billtrust_heading.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<style type="text/css">
+.shopupply-admin-billtrust-customer-heading{
+    margin-bottom: 10px;
+    border-bottom: unset;
+}
+</style>
+<script type="text/javascript">
+require(["jquery"], function($){
+    let Heading = `<div class="fieldset-wrapper-title shopupply-admin-billtrust-customer-heading" data-bind="attr: {tabindex: !collapsible ? -1 : 0,
+               'data-state-collapsible': collapsible ? opened() ? 'open' : 'closed' : null}, click: toggleOpened, keyboard: {13: toggleOpened}" tabindex="-1">
+        <strong data-bind="css: {'admin__collapsible-title': collapsible,
+                      title: !collapsible,
+                      '_changed': changed,
+                      '_loading': loading,
+                      '_error': error}" class="title">
+            <span data-bind="i18n: label">BillTrust SSO</span>
+        </strong>
+    </div>`;
+    $(document).ready(function(){
+        var billtrustInterval = setInterval(function(){
+            if($("[data-index='billtrust_enabledisable']").length){
+                $(Heading).insertBefore("[data-index='billtrust_enabledisable']");
+                clearInterval(billtrustInterval);
+            }
+        }, 500);
+    });
+});
+</script>

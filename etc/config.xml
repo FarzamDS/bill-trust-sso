@@ -1,0 +1,29 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <billtrustsso>
+            <general_config>
+            	<enabledisable>1</enabledisable>
+                <!-- <billtrust_local_url>https:
+                <show_invoices_on_magento>1</show_invoices_on_magento>
+                <billtrust_url>https:
+                <billtrust_client_guid>30C9F6FF-F991-6DE8-EB0A-00007F03FD86</billtrust_client_guid>
+            </general_config>
+            <default_notifications_settings>
+                <email_notify>1</email_notify>
+                <email_confirmations>1</email_confirmations>
+                <make_payments_privilege>1</make_payments_privilege>
+                <download_data>1</download_data>
+            </default_notifications_settings>
+        </billtrustsso>
+    </default>
+</config>

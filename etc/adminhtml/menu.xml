@@ -1,0 +1,30 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <menu> <!-- Configuration section -->
+        <add
+                id="DS_BillTrustSso::BillTrust_SSO"
+                title="SSO"
+                module="DS_BillTrustSso"
+                sortOrder="80"
+                parent="Magento_Customer::customer"
+                resource="DS_BillTrustSso::sso_link"
+        />
+        <add
+                id="DS_BillTrustSso::sso_link"
+                title="BillTrust Login"
+                module="DS_BillTrustSso"
+                action="billtrustsso/"
+                sortOrder="180"
+                parent="DS_BillTrustSso::BillTrust_SSO"
+                resource="DS_BillTrustSso::sso_link"
+        />
+    </menu>
+</config>

@@ -1,0 +1,11 @@
+/**
+ * post.css
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ */
+
+input#postLoginSubmitButton {
+    display:none;
+}

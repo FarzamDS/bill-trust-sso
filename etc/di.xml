@@ -1,0 +1,15 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <type name="Magento\Company\Block\Company\Role\Edit"> <!-- Configuration section -->
+        <plugin name="kensium_billtrustsso_edit_role_after" type="DS\BillTrustSso\Plugin\Company\Role\Edit\SetBillTrustOptionsEnabledFirstTime" sortOrder="10"/>
+    </type>
+</config>

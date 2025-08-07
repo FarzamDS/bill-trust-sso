@@ -1,0 +1,73 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="billtrustsso" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>BillTrust SSO</label>
+            <tab>kensium</tab>
+            <resource>DS_BillTrustSso::billtrustsso</resource>
+            <group id="general_config" translate="label" type="text" sortOrder="1" showInDefault="1">
+                <label>BillTrust Settings</label>
+                <field id="enabledisable" translate="label comment" type="select" sortOrder="1" showInDefault="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+	            <field id="billtrust_url" translate="label billtrust_url comment" type="text" sortOrder="4" showInDefault="1">
+	                <label>BillTrust Url</label>
+	                <comment><![CDATA[BillTrust Url]]></comment>
+	                <validate>required-entry</validate>
+	            </field>
+	            <field id="billtrust_client_guid" translate="label billtrust_client_gui" type="text" sortOrder="4" showInDefault="1">
+	                <label>BillTrust Client Id (GUID)</label>
+	                <comment><![CDATA[BillTrust client user id (GUID)]]></comment>
+	                <validate>required-entry</validate>
+	            </field>
+                <field id="billtrust_private_key" translate="label" type="Magento\Config\Block\System\Config\Form\Field\File" sortOrder="6" showInDefault="1" showInWebsite="1" >
+                    <label>BillTrust Private Key</label>
+                    <backend_model>DS\BillTrustSso\Model\Config\Backend\BillTrustCertificates</backend_model>
+                    <upload_dir config="system">billtrust</upload_dir>
+                </field>
+                <field id="billtrust_public_key" translate="label" type="Magento\Config\Block\System\Config\Form\Field\File" sortOrder="6" showInDefault="1" showInWebsite="1" >
+                    <label>BillTrust Public Key</label>
+                    <backend_model>DS\BillTrustSso\Model\Config\Backend\BillTrustCertificates</backend_model>
+                    <upload_dir config="system">billtrust</upload_dir>
+                </field>
+                <field id="show_invoices_on_magento" translate="label show_invoices_on_magento" type="select" sortOrder="8" showInDefault="1">
+                    <label>Show Invoices on Magento</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="default_notifications_settings" translate="label" type="text" sortOrder="1" showInDefault="1">
+                <label>BillTrust Default Customer Settings</label>
+                <field id="email_notify" translate="label email_notify" type="select" sortOrder="8" showInDefault="1">
+                    <label>Email Notify (EN)</label>
+                    <comment><![CDATA[This determines whether the user receives email notifications (setting is either Y or N). If set to Y, an ebill notification is sent. You can allow your customers to opt in or out of receiving an ebill notification within the Settings tab of eInvoice Connect or Online Billing. After the initial enrollment occurs, Billtrust will use this preference to override the preference set in the SAML code. Conversely, you can eliminate the option that lets your customer control this setting from eInvoice Connect or Online Billing. In this case, Billtrust will continue to pull the preference from the “EN” setting.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="email_confirmations" translate="label email_confirmations" type="select" sortOrder="8" showInDefault="1">
+                    <label>Email Confirmations (EC)</label>
+                    <comment><![CDATA[This is for Email ACH/CC confirmation. This field is for Online Billing customers only. The setting is either a “Y” or “N”. This is an indicator to send an ACH/CC Email Notification to the end user when a payment is initiated for settlement.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="make_payments_privilege" translate="label make_payments_privilege" type="select" sortOrder="8" showInDefault="1">
+                    <label>Make Payments Privilege (MP)</label>
+                    <comment><![CDATA[This field provides your preference for allowing the non-admin user to make payments or not. If set to “Y”, the user will be allowed to make payments and make disputes (if enabled). This is an optional attribute for eInvoice Connect only.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="download_data" translate="label download_data" type="select" sortOrder="8" showInDefault="1">
+                    <label>Download Bill Copy (DD)</label>
+                    <comment><![CDATA[This allows the user to download and export a copy of the bill.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

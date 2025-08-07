@@ -1,0 +1,18 @@
+<!--
+ * billtrustsso_index_view.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="customer_account"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="billtrustsso_index_viewinvoices" template="DS_BillTrustSso::view_invoices.phtml" />
+        </referenceContainer>
+    </body>
+</page>

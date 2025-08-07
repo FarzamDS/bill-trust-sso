@@ -1,0 +1,17 @@
+<!--
+ * customer_account_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceContainer name="main.content">
+            <block class="DS\BillTrustSso\Block\Customer\Account\BillTrustSsoBannerImage" name="btsso_main_banner" before="-" template="DS_BillTrustSso::customer/account/billtrust_banner.phtml" />
+        </referenceContainer>
+    </body>
+</page>
